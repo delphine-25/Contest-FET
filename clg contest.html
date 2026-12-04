@@ -1,0 +1,50 @@
+<html>
+<head>
+    <title>CodeBattle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>CodeBattle</h1>
+        <p class="sub">Coding Contest Entry Portal</p>
+
+        <form id="myForm" novalidate>
+
+            <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+                <span class="error" id="nameError"></span>
+            </div>
+
+            <div class="field">
+                <label for="language">Programming Language</label>
+                <select id="language">
+                    <option value="">-- Select --</option>
+                    <option>C</option>
+                    <option>C++</option>
+                    <option>Java</option>
+                    <option>Python</option>
+                    <option>JavaScript</option>
+                </select>
+                <span class="error" id="langError"></span>
+            </div>
+
+            <div class="field">
+                <label for="experience">Experience (years)</label>
+                <input type="number" id="experience" placeholder="Enter years">
+                <span class="error" id="expError"></span>
+            </div>
+
+            <button type="submit">Enter Contest</button>
+
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
