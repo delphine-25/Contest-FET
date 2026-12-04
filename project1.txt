@@ -1,0 +1,47 @@
+const form = document.getElementById("entryForm");
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const language = document.getElementById("language").value;
+  const experience = document.getElementById("experience").value;
+
+  let valid = true;
+
+  if (name === "" || name.length < 3) {
+    document.getElementById("nameError").textContent =
+      "Please enter a name with at least 3 characters.";
+    valid = false;
+  } else {
+    document.getElementById("nameError").textContent = "";
+  }
+
+  if (language === "") {
+    document.getElementById("languageError").textContent =
+      "Please choose a language.";
+    valid = false;
+  } else {
+    document.getElementById("languageError").textContent = "";
+  }
+
+  if (experience === "" || experience < 0 || experience > 50) {
+    document.getElementById("experienceError").textContent =
+      "Please enter experience between 0 and 50 years.";
+    valid = false;
+  } else {
+    document.getElementById("experienceError").textContent = "";
+  }
+
+  const success = document.getElementById("success");
+
+  if (valid) {
+    success.style.display = "block";
+    success.textContent =
+      "Thank you, " + name + "! You are registered for CodeBattle with " + language + ".";
+
+    form.reset();
+  } else {
+    success.style.display = "none";
+  }
+});
